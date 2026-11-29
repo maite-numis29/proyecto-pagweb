@@ -1,12 +1,10 @@
 /* ============================================================
-     1) RESET BASICO
-     Sacamos los margenes que el navegador pone por defecto.
-     ============================================================ */
+   1) RESET BASICO
+   ============================================================ */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    /* el padding NO agranda la caja */
 }
 
 body {
@@ -16,138 +14,99 @@ body {
     background: #FAFAFA;
 }
 
-/* Clase reutilizable: centra el contenido y le pone un ancho maximo */
 .contenedor {
-  max-width: 1200px;
-  margin: 0 auto;
-   /* 0 arriba/abajo, auto a los costados = centrado */
-  padding: 0 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
 }
-
 
 /* ============================================================
-     2) HEADER
-     display:flex + justify-content:space-between
-     => logo a la izquierda, menu a la derecha.
-     ============================================================ */
-     /* Base del Header */
+   2) HEADER
+   ============================================================ */
 .header {
-  background-color: #ffffff;
-  border-bottom: 1px solid #eaeaea;
-  padding: 10px 0;
-  font-family: Arial, sans-serif;
-}
-
-/* --- FILA SUPERIOR --- */
-.header-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 15px;
-}
-
-.header-top .logo img {
-  max-height: 45px;
-  width: auto;
-}
-/* Buscador alineado con la línea inferior */
-.buscador-header {
-  position: relative;
-  width: 40%;
-  display: flex;
-  align-items: center;
-}
-
-.buscador-header input {
-  width: 100%;
-  border: 0;
-  border-bottom: 1px solid #333333;
-  outline: none;
-  padding: 8px 35px 8px 5px;
-  font-size: 0.9rem;
-  background: transparent;
-}
-
-.buscador-header button {
-  position: absolute;
-  right: 5px;
-  top: 50%;
-  transform: translateY(-50%);
-  background: none;
-  border: 0;
-  cursor: pointer;
-  color: #333333;
-  padding: 5px;
-}
-
-
-
-/* Menú central */
-.menu-principal ul {
-  display: flex;
-  list-style: none;
-  gap: 25px;
-  margin: 0;
-  padding: 0;
-}
-
-.menu-principal a {
-  text-decoration: none;
-  color: #333333;
-  font-size: 0.9rem;
-  font-weight: 500;
-  transition: color 0.2s;
-}
-
-.menu-principal a:hover {
-  color: #000000;
+    background-color: #ffffff;
+    border-bottom: 1px solid #eaeaea;
+    padding: 12px 0;
 }
 
 .barra-nav {
     display: flex;
     justify-content: space-between;
-    /* separa logo y menu a los extremos */
     align-items: center;
-    /* los alinea a la misma altura */
     flex-wrap: wrap;
-    /* en pantallas chicas bajan de linea */
     gap: 15px;
 }
 
 .logo {
-    font-size: 24px;
-    font-weight: bold;
-}
-
-.logo span {
-    color: #2F8F83;
-
-    /* pintamos solo una parte del nombre */
-}
-
-/* El menu tambien es flex: los <li> quedan en fila */
-.menu {
     display: flex;
-    gap: 20px;
-    list-style: none;
-    /* saca los puntitos de la lista */
-}
-
-.menu a {
-    color: black;
+    align-items: center;
     text-decoration: none;
 }
 
-.menu a:hover {
-    color: #ffd34d;
+.logo img {
+    max-height: 48px;
+    width: auto;
+    display: block;
+}
+
+.buscador-header {
+    position: relative;
+    flex: 1 1 260px;
+    max-width: 420px;
+    display: flex;
+    align-items: center;
+}
+
+.buscador-header input {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid #333333;
+    outline: none;
+    padding: 8px 35px 8px 5px;
+    font-size: 0.9rem;
+    background: transparent;
+}
+
+.buscador-header button {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    color: #333333;
+    padding: 5px;
+}
+
+.menu-principal ul {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: 22px;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+.menu-principal a {
+    text-decoration: none;
+    color: #333333;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.menu-principal a:hover {
+    color: #2F8F83;
 }
 
 /* ============================================================
-     3) HERO (banner de bienvenida)
-     ============================================================ */
+   3) HERO (banner de bienvenida)
+   ============================================================ */
 .hero {
     background: #dbbce2;
-    color: rgba(244, 240, 240, 0.864);
+    color: #ffffff;
     text-align: center;
     padding: 60px 20px;
 }
@@ -157,15 +116,20 @@ body {
     margin-bottom: 10px;
 }
 
+.subtitulo {
+    font-size: 18px;
+}
+
 .boton {
     display: inline-block;
     margin-top: 20px;
     background: hsl(118, 53%, 62%);
-    color: #e2e6e2;
+    color: #ffffff;
     padding: 12px 28px;
     border-radius: 6px;
     text-decoration: none;
     font-weight: bold;
+    transition: background 0.2s;
 }
 
 .boton:hover {
@@ -173,10 +137,8 @@ body {
 }
 
 /* ============================================================
-     4) MAIN + GRILLA DE PRODUCTOS
-     Este es el flexbox mas importante del ejercicio:
-     flex-wrap: wrap  => las cards bajan de linea solas.
-     ============================================================ */
+   4) MAIN + GRILLA DE PRODUCTOS
+   ============================================================ */
 main {
     padding-bottom: 50px;
 }
@@ -190,25 +152,19 @@ main {
 .grilla-productos {
     display: flex;
     flex-wrap: wrap;
-    /* si no entran, pasan a la fila de abajo */
     gap: 25px;
-    /* separacion entre cards */
     justify-content: center;
 }
 
-/* flex: crecer | achicarse | ancho base
-     Con 320px de base entran 3 por fila en pantalla grande,
-     2 en tablet y 1 en celular. */
 .card {
     flex: 0 1 320px;
-    background: white;
+    background: #ffffff;
     border: 1px solid #E0E0E0;
     border-radius: 8px;
     overflow: hidden;
-    /* recorta la imagen a las esquinas redondeadas */
     display: flex;
     flex-direction: column;
-    /* imagen arriba, texto abajo (en columna) */
+    transition: box-shadow 0.2s;
 }
 
 .card:hover {
@@ -219,7 +175,6 @@ main {
     width: 100%;
     height: 240px;
     object-fit: cover;
-    /* la imagen se recorta sin deformarse */
     display: block;
 }
 
@@ -229,7 +184,6 @@ main {
     flex-direction: column;
     gap: 8px;
     flex: 1;
-    /* ocupa el espacio sobrante: cards parejas */
 }
 
 .categoria {
@@ -237,6 +191,7 @@ main {
     text-transform: uppercase;
     color: #2F8F83;
     letter-spacing: 1px;
+    font-weight: bold;
 }
 
 .card h3 {
@@ -248,17 +203,17 @@ main {
     font-weight: bold;
     color: #1F6F66;
     margin-top: auto;
-    /* empuja el precio al fondo de la card */
 }
 
 .card button {
     background: #2F8F83;
-    color: white;
+    color: #ffffff;
     border: none;
     padding: 10px;
     border-radius: 5px;
     cursor: pointer;
     font-size: 14px;
+    transition: background 0.2s;
 }
 
 .card button:hover {
@@ -266,83 +221,93 @@ main {
 }
 
 /* ============================================================
-     5) FOOTER
-     Otra vez flex: tres columnas que se acomodan solas.
-     ============================================================ */
-footer {
-    background: #222;
-    color: #DDD;
-    padding: 40px 0 20px;
+   5) CARRITO ESTATICO
+   ============================================================ */
+.carrito-box {
+    background: #ffffff;
+    border: 1px solid #E0E0E0;
+    border-radius: 8px;
+    padding: 25px;
+    max-width: 820px;
+    margin: 0 auto;
 }
 
-.footer-columnas {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 30px;
-}
-
-.columna {
-    flex: 1 1 250px;
-    /* crece, se achica, base 250px */
-}
-
-.columna h4 {
-    color: white;
-    margin-bottom: 12px;
-}
-
-.columna ul {
+.carrito-lista {
     list-style: none;
-}
-
-.columna a {
-    color: #DDD;
-    text-decoration: none;
-}
-
-.columna a:hover {
-    color: #FFD34D;
-}
-
-/* Los iconos de redes, en fila y separados */
-.redes {
     display: flex;
-    gap: 15px;
-    margin-top: 10px;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
 }
 
-/* Cada icono va dentro de un circulo.
-     Usamos flex para centrarlo adentro. */
-.redes a {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: #333;
+.carrito-item {
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    font-size: 18px;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #ececec;
 }
 
-.redes a:hover {
-    background: #2F8F83;
-    color: white;
+.carrito-detalle {
+    display: flex;
+    flex-direction: column;
 }
 
-.copyright {
-    text-align: center;
-    border-top: 1px solid #444;
-    margin-top: 30px;
-    padding-top: 15px;
+.carrito-detalle strong {
+    font-size: 16px;
+}
+
+.carrito-detalle span {
+    font-size: 14px;
+    color: #555;
+}
+
+.carrito-subtotal {
+    font-weight: bold;
+    color: #1F6F66;
+    font-size: 16px;
+}
+
+.carrito-resumen {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-top: 10px;
+}
+
+.carrito-total {
+    font-size: 20px;
+    font-weight: bold;
+    color: #222;
+}
+
+.carrito-acciones {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-secundario {
+    background: #e9ecef;
+    color: #222;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 5px;
+    cursor: pointer;
     font-size: 14px;
 }
 
+.btn-secundario:hover {
+    background: #d6dbe0;
+}
+
 /* ============================================================
-     6) SECCION DE CONTACTO
-     Otro flex: datos a un lado y el mapa al otro.
-     Con flex-wrap, en celular el mapa baja abajo de los datos.
-     ============================================================ */
+   6) SECCION DE CONTACTO Y FORMULARIO
+   ============================================================ */
 .bloque-contacto {
     display: flex;
     flex-wrap: wrap;
@@ -351,9 +316,8 @@ footer {
 }
 
 .datos-contacto {
-    flex: 1 1 320px;
-    /* crece, se achica, base 320px */
-    background: white;
+    flex: 1 1 300px;
+    background: #ffffff;
     border: 1px solid #E0E0E0;
     border-radius: 8px;
     padding: 25px;
@@ -374,7 +338,6 @@ footer {
     padding: 6px 0;
 }
 
-/* Los iconos quedan todos alineados a la misma distancia */
 .datos-contacto li i {
     color: #2F8F83;
     width: 22px;
@@ -395,13 +358,11 @@ footer {
     color: #777;
 }
 
-/* El mapa: el iframe ocupa todo el ancho de su columna */
 .mapa {
-    flex: 1 1 420px;
+    flex: 1 1 340px;
     min-height: 340px;
     border-radius: 8px;
     overflow: hidden;
-    /* recorta el mapa a las esquinas redondeadas */
     border: 1px solid #E0E0E0;
 }
 
@@ -410,6 +371,134 @@ footer {
     height: 100%;
     min-height: 340px;
     border: 0;
-    /* saca el borde gris que trae el iframe */
     display: block;
+}
+
+.formulario-contacto {
+    flex: 1 1 320px;
+    background: #ffffff;
+    border: 1px solid #E0E0E0;
+    border-radius: 8px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.formulario-contacto h3 {
+    font-size: 18px;
+    color: #1F6F66;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+}
+
+.campo input,
+.campo textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+    outline: none;
+    border-color: #2F8F83;
+}
+
+.btn-enviar {
+    background: #2F8F83;
+    color: #ffffff;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-enviar:hover {
+    background: #1F6F66;
+}
+
+/* ============================================================
+   7) FOOTER
+   ============================================================ */
+footer {
+    background: #222;
+    color: #DDD;
+    padding: 40px 0 20px;
+}
+
+.footer-columnas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.columna {
+    flex: 1 1 250px;
+}
+
+.columna h4 {
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.columna ul {
+    list-style: none;
+}
+
+.columna a {
+    color: #DDD;
+    text-decoration: none;
+}
+
+.columna a:hover {
+    color: #FFD34D;
+}
+
+.redes {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.redes a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.redes a:hover {
+    background: #2F8F83;
+    color: #ffffff;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #444;
+    margin-top: 30px;
+    padding-top: 15px;
+    font-size: 14px;
 }
