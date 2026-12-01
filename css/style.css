@@ -105,10 +105,26 @@ body {
    3) HERO (banner de bienvenida)
    ============================================================ */
 .hero {
-    background: #dbbce2;
+    background-color: #caaff1;
+    background-image: url('../Vivero-Marino/marco.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 400px;
+    width: 100%;
     color: #ffffff;
     text-align: center;
     padding: 60px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* Contenedor del contenido dentro del banner */
+.hero-contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
 }
 
 .hero h1 {
@@ -170,7 +186,7 @@ body {
 }
 
 .p2 {
-    background-color: #ece8f3; /* lila muy suave */
+    background-color: #dcd4e9; /* lila muy suave */
 }
 
 .p3 {
