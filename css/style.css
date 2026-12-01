@@ -135,6 +135,104 @@ body {
 .boton:hover {
     background: #2F8F83;
 }
+/* ============================================================
+   SECCION 3 CARDS PRINCIPALES (GRID ESTILO EDITORIAL)
+   ============================================================ */
+.categorias-destacadas {
+    margin-top: 40px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    align-items: center;
+}
+
+.caja {
+    position: relative;
+    min-height: 190px;
+    padding: 28px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: visible;
+    transition: transform 0.25s ease;
+}
+
+.caja:hover {
+    transform: translateY(-4px);
+}
+
+/* Colores pastel */
+.p1 {
+    background-color: #d6e2dc; /* verde grisáceo pastel */
+}
+
+.p2 {
+    background-color: #ece8f3; /* lila muy suave */
+}
+
+.p3 {
+    background-color: #fbf3b8; /* amarillo pastel suave */
+}
+
+.caja-texto {
+    position: relative;
+    z-index: 2;
+    max-width: 58%;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.caja-texto h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.15;
+    color: #1f2421;
+}
+
+.ver-mas {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    color: #222;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    width: fit-content;
+}
+
+.ver-mas:hover {
+    color: #1F6F66;
+}
+
+/* Imagen que sobresale un poco hacia arriba/derecha*/
+.caja-img {
+    width: 145px;
+    height: 145px;
+    object-fit: cover;
+    border-radius: 50%; /* si la foto tiene fondo, la suaviza; si es PNG sin fondo, podés sacar border-radius */
+    margin-top: -45px;
+    margin-right: -35px;
+    z-index: 1;
+    flex-shrink: 0;
+}
+
+/* Responsivo para tablets y celulares */
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .caja-img {
+        margin-right: 0;
+        margin-top: -30px;
+        width: 125px;
+        height: 125px;
+    }
+}
 
 /* ============================================================
    4) MAIN + GRILLA DE PRODUCTOS
@@ -221,7 +319,7 @@ main {
 }
 
 /* ============================================================
-   RESENAS (CSS GRID)
+   RESEÑAS (CSS GRID)
    ============================================================ */
 .grilla-resenas {
     display: grid;
