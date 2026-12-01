@@ -159,7 +159,7 @@ main {
 .card {
     flex: 0 1 320px;
     background: #ffffff;
-    border: 1px solid #E0E0E0;
+    border: 1px solid #ffffff;
     border-radius: 8px;
     overflow: hidden;
     display: flex;
@@ -168,7 +168,7 @@ main {
 }
 
 .card:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 12px rgba(13, 12, 12, 0.15);
 }
 
 .card img {
@@ -218,6 +218,73 @@ main {
 
 .card button:hover {
     background: #1F6F66;
+}
+
+/* ============================================================
+   RESENAS (CSS GRID)
+   ============================================================ */
+.grilla-resenas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.resena-card {
+    background: #ffffff;
+    border: 1px solid #E0E0E0;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.resena-estrellas {
+    color: #2F8F83;
+    font-size: 15px;
+}
+
+.resena-card p {
+    color: #333;
+    font-size: 15px;
+}
+
+.resena-card h3 {
+    font-size: 16px;
+    color: #1F6F66;
+    margin-top: auto;
+}
+
+/* ============================================================
+   MEDIA QUERIES (RESENAS Y CONTACTO RESPONSIVOS)
+   ============================================================ */
+@media (max-width: 900px) {
+    .grilla-resenas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #contacto .bloque-contacto {
+        flex-direction: column;
+    }
+
+    #contacto .mapa {
+        min-height: 280px;
+    }
+}
+
+@media (max-width: 600px) {
+    .grilla-resenas {
+        grid-template-columns: 1fr;
+    }
+
+    #contacto .datos-contacto,
+    #contacto .formulario-contacto {
+        padding: 18px;
+    }
+
+    #contacto .mapa {
+        min-height: 240px;
+    }
 }
 
 /* ============================================================
