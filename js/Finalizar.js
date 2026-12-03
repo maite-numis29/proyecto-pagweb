@@ -54,7 +54,8 @@ function finalizarCompra() {
     return;
   }
 
-  if (nombre === "" || email === "") {
+  // Acá va la validación con .trim() para evitar solo espacios en blanco
+  if (nombre.trim() === "" || email.trim() === "") {
     Swal.fire({
       icon: "error",
       title: "Faltan datos",
@@ -69,12 +70,11 @@ function finalizarCompra() {
 
   Swal.fire({
     icon: "success",
-    title: "¡Gracias por tu compra, " + nombre + "!",
+    title: "¡Gracias por tu compra, " + nombre.trim() + "!",
     text: "Total pagado: " + formatearPrecio(total),
     confirmButtonText: "Volver a la tienda",
     confirmButtonColor: "#2F8F83"
   }).then(function () {
-    // .then se ejecuta cuando el usuario cierra el cartel
     window.location.href = "index.html";
   });
 }
