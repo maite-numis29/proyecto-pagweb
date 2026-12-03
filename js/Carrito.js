@@ -1,114 +1,157 @@
 /* ============================================================
-   FUNCIONES DEL CARRITO
-   Este archivo se usa en las DOS paginas (index y finalizar).
-   El carrito se guarda en localStorage para que no se pierda
-   al cambiar de pagina.
+   FUNCIONES DEL CARRITO (localStorage + DOM)
    ============================================================ */
 
-// Trae el carrito guardado. Si no hay nada, devuelve un array vacio.
 function obtenerCarrito() {
   const carritoGuardado = localStorage.getItem("carrito");
   if (carritoGuardado === null) {
     return [];
   }
-  return JSON.parse(carritoGuardado);   // texto -> array
+  return JSON.parse(carritoGuardado);
 }
 
-// Guarda el carrito en localStorage.
 function guardarCarrito(carrito) {
-  localStorage.setItem("carrito", JSON.stringify(carrito));   // array -> texto
+  localStorage.setItem("carrito", JSON.stringify(carrito));
   actualizarContador();
+  renderizarCarrito();
 }
 
-// Agrega un producto al carrito usando su id.
-// Si ya estaba, le suma 1 a la cantidad.
 function agregarProducto(id) {
   const carrito = obtenerCarrito();
+  const producto = productos.find((p) => p.id === id);
+  if (!producto) return;
 
-  // Buscamos el producto en el array de productos
-  const producto = productos.find(function (p) {
-    return p.id === id;
-  });
-
-  // Buscamos si ya esta en el carrito
-  const itemEnCarrito = carrito.find(function (item) {
-    return item.id === id;
-  });
+  const itemEnCarrito = carrito.find((item) => item.id === id);
 
   if (itemEnCarrito) {
-    itemEnCarrito.cantidad = itemEnCarrito.cantidad + 1;
+    itemEnCarrito.cantidad += 1;
   } else {
     carrito.push({
       id: producto.id,
       nombre: producto.nombre,
-      precio: producto.precio,
+      precio: Number(producto.precio),
       cantidad: 1
     });
   }
 
   guardarCarrito(carrito);
-  // Cartelito chico (toast) arriba a la derecha que se va solo
-  Swal.fire({
-    toast: true,
-    position: "top-end",
-    icon: "success",
-    title: "Agregaste: " + producto.nombre,
-    showConfirmButton: false,
-    timer: 1500
-  });
+
+  if (typeof Swal !== "undefined") {
+    Swal.fire({
+      toast: true,
+      position: "top-end",
+      icon: "success",
+      title: "Agregaste: " + producto.nombre,
+      showConfirmButton: false,
+      timer: 1500
+    });
+  }
 }
 
-// Saca un producto del carrito (todas sus unidades).
+function cambiarCantidad(id, delta) {
+  const carrito = obtenerCarrito();
+  const item = carrito.find((prod) => prod.id === id);
+  if (!item) return;
+
+  item.cantidad += delta;
+  if (item.cantidad <= 0) {
+    eliminarProducto(id);
+    return;
+  }
+
+  guardarCarrito(carrito);
+}
+
 function eliminarProducto(id) {
   const carrito = obtenerCarrito();
-
-  // filter se queda con todos MENOS el que tiene ese id
-  const carritoNuevo = carrito.filter(function (item) {
-    return item.id !== id;
-  });
-
+  const carritoNuevo = carrito.filter((item) => item.id !== id);
   guardarCarrito(carritoNuevo);
 }
 
-// Vacia el carrito por completo.
 function vaciarCarrito() {
   guardarCarrito([]);
 }
 
-// Suma precio x cantidad de cada producto.
 function calcularTotal() {
   const carrito = obtenerCarrito();
   let total = 0;
 
   for (let i = 0; i < carrito.length; i++) {
-    total = total + carrito[i].precio * carrito[i].cantidad;
+    total += Number(carrito[i].precio) * Number(carrito[i].cantidad);
   }
 
   return total;
 }
 
-// Cuenta cuantas unidades hay en total en el carrito.
 function contarProductos() {
   const carrito = obtenerCarrito();
   let cantidad = 0;
 
   for (let i = 0; i < carrito.length; i++) {
-    cantidad = cantidad + carrito[i].cantidad;
+    cantidad += Number(carrito[i].cantidad);
   }
 
   return cantidad;
 }
 
-// Muestra el numerito rojo al lado del icono del carrito.
 function actualizarContador() {
   const contador = document.getElementById("contador-carrito");
+  if (!contador) return;
   contador.textContent = contarProductos();
 }
 
-// Convierte 18900 en "$18.900"
 function formatearPrecio(numero) {
-  return "$" + numero.toLocaleString("es-AR");
+  return "$" + Number(numero || 0).toLocaleString("es-AR");
 }
 
-// Apenas carga la pagina, actualizamos el contador del header.
-actualizarContador();
+function renderizarCarrito() {
+  const lista = document.querySelector(".carrito-lista");
+  const totalEl = document.querySelector(".carrito-total");
+  if (!lista || !totalEl) return;
+
+  const carrito = obtenerCarrito();
+  lista.innerHTML = "";
+
+  if (carrito.length === 0) {
+    lista.innerHTML = `<li class="carrito-item"><span>Tu carrito está vacío.</span></li>`;
+    totalEl.textContent = "Total: $0";
+    return;
+  }
+
+  carrito.forEach((item) => {
+    const subtotal = Number(item.precio) * Number(item.cantidad);
+    const li = document.createElement("li");
+    li.className = "carrito-item";
+    li.innerHTML = `
+      <div class="carrito-detalle">
+        <strong>${item.nombre}</strong>
+        <span>${formatearPrecio(item.precio)} c/u</span>
+      </div>
+      <div class="carrito-controles">
+        <button type="button" class="btn-secundario btn-menos" aria-label="Restar unidad">-</button>
+        <span>${item.cantidad}</span>
+        <button type="button" class="btn-secundario btn-mas" aria-label="Sumar unidad">+</button>
+        <span class="carrito-subtotal">${formatearPrecio(subtotal)}</span>
+        <button type="button" class="btn-secundario btn-quitar" aria-label="Eliminar producto">✕</button>
+      </div>
+    `;
+
+    li.querySelector(".btn-menos").addEventListener("click", () => cambiarCantidad(item.id, -1));
+    li.querySelector(".btn-mas").addEventListener("click", () => cambiarCantidad(item.id, 1));
+    li.querySelector(".btn-quitar").addEventListener("click", () => eliminarProducto(item.id));
+
+    lista.appendChild(li);
+  });
+
+  totalEl.textContent = `Total: ${formatearPrecio(calcularTotal())}`;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  actualizarContador();
+  renderizarCarrito();
+
+  const btnVaciar = document.getElementById("vaciar-carrito");
+  if (btnVaciar) {
+    btnVaciar.addEventListener("click", vaciarCarrito);
+  }
+});
