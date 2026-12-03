@@ -150,7 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
   actualizarContador();
   renderizarCarrito();
 
-  const btnVaciar = document.getElementById("vaciar-carrito");
+  const btnVaciar = document.getElementById("vaciar-carrito") || document.querySelector(".carrito-acciones .btn-secundario");
   if (btnVaciar) {
     btnVaciar.addEventListener("click", vaciarCarrito);
   }
